@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            z-index: 10;
+            transform: scale(0);
+            animation: scaleIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            overflow: hidden;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: textGlow 2s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 10px rgba(255, 107, 107, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
+        }
+
+        p {
+            font-size: 1.5rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            margin-top: 40px;
+        }
+
+        .cake-icon {
+            font-size: 3rem;
+            margin: 0 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 1;
+            animation: balloon-float 8s linear infinite;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.2);
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes balloon-float {
+            0% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #f00;
+            opacity: 0;
+            z-index: 2;
+            animation: confetti-fall 5s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { 
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #ff6b6b;
+            margin: 20px auto;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Balloons -->
+    <div class="balloon" style="left: 10%; animation-delay: 0s; background-color: #ff6b6b;"></div>
+    <div class="balloon" style="left: 20%; animation-delay: 1s; background-color: #48dbfb;"></div>
+    <div class="balloon" style="left: 30%; animation-delay: 2s; background-color: #1dd1a1;"></div>
+    <div class="balloon" style="left: 70%; animation-delay: 3s; background-color: #feca57;"></div>
+    <div class="balloon" style="left: 80%; animation-delay: 4s; background-color: #5f27cd;"></div>
+    <div class="balloon" style="left: 90%; animation-delay: 5s; background-color: #ff9ff3;"></div>
+
+    <!-- Confetti -->
+    <div id="confetti-container"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Happy Birthday! <span class="cake-icon">🎂</span></h1>
+        
+        <div class="photo-frame">
+            <!-- Replace with your image -->
+            <img src="https://via.placeholder.com/200" alt="Birthday Person">
+        </div>
+        
+        <p>Wishing you a day filled with happiness, joy, and all the things you love most!</p>
+        <p>May this year bring you success, good health, and wonderful memories.</p>
+        
+        <div class="signature">With love ❤️</div>
+        
+        <a href="#" class="btn" id="surpriseBtn">Click for a Surprise!</a>
+    </div>
+
+    <audio id="birthdayAudio" src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-528.mp3" preload="auto"></audio>
+    <audio id="confettiAudio" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3" preload="auto"></audio>
+
+    <script>
+        // Play birthday music when page loads
+        window.onload = function() {
+            document.getElementById('birthdayAudio').play();
+            
+            // Create initial confetti
+            createConfetti(50);
+        };
+
+        // Create balloons with random colors and positions
+        function createBalloons(count) {
+            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#5f27cd', '#ff9ff3'];
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = `${Math.random() * 100}%`;
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDelay = `${Math.random() * 5}s`;
+                document.body.appendChild(balloon);
+            }
+        }
+
+        // Create confetti
+        function createConfetti(count) {
+            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#5f27cd', '#ff9ff3'];
+            const container = document.getElementById('confetti-container');
+            
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = `${3 + Math.random() * 3}s`;
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 6000);
+            }
+        }
+
+        // Surprise button
+        document.getElementById('surpriseBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('confettiAudio').play();
+            createConfetti(100);
+            createBalloons(10);
+            this.textContent = 'Woohoo! 🎉';
+            setTimeout(() => {
+                this.textContent = 'Click for a Surprise!';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
